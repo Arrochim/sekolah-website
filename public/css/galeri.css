@@ -1,0 +1,161 @@
+/* HEADER */
+.galeri-header {
+    text-align: center;
+    padding: 80px 20px 40px;
+}
+
+.galeri-header .badge {
+    background: #098c60;
+    color: #f8faf9;
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.galeri-header h1 {
+    font-size: 36px;
+    font-weight: 700;
+}
+
+/* MENU */
+.galeri-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+.galeri-menu button {
+    background: #098c60;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.galeri-menu button.active {
+    background: #f97316;
+}
+@media (max-width: 768px) {
+    .galeri-menu {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 0 20px;
+        scrollbar-width: none;
+    }
+
+    .galeri-menu::-webkit-scrollbar {
+        display: none;
+    }
+
+    .galeri-menu button {
+        flex-shrink: 0;
+        font-size: 14px;
+        padding: 10px 16px;
+    }
+}
+/* GRID */
+.galeri-grid {
+    max-width: 1200px;
+    margin: 0 auto 80px;
+    padding: 0 20px;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.galeri-grid img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+.galeri-item {
+    width: 100%;
+    height: 220px;
+    border-radius: 16px;
+    overflow: hidden;      /* 🔥 POTONG GAMBAR YANG ZOOM */
+}
+
+.galeri-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease; /* HALUS */
+}
+
+/* 🔥 ZOOM HANYA GAMBAR */
+.galeri-item:hover img {
+    transform: scale(1.15);
+}
+/* ===== IMAGE MODAL ===== */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+}
+
+.image-modal.active {
+    display: flex;
+}
+
+.image-modal img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 16px;
+    animation: zoomIn 0.3s ease;
+}
+
+.image-modal .close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    font-size: 40px;
+    color: #fff;
+    cursor: pointer;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* ===== HOVER ZOOM ISI GAMBAR (BUKAN GRID) ===== */
+.galeri-item {
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.galeri-item img {
+    transition: transform 0.4s ease;
+}
+
+.galeri-item:hover img {
+    transform: scale(1.12);
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+    .galeri-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .galeri-grid {
+        grid-template-columns: 1fr;
+    }
+}
